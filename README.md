@@ -47,6 +47,19 @@ The addon is the `mobile_hr/` folder at the root of the repository, so the repos
 
 To upgrade after pulling a newer version: `odoo -d <database> -u mobile_hr --stop-after-init`.
 
+### Full installation guide
+
+Step by step, from the modules to the phones: server configuration, rights, home screens per role, push notifications and an acceptance checklist. [Installation guide](https://mobiledoo.pages.dev/install/) ([PDF](https://mobiledoo.pages.dev/install/MobileDoo-00-Installation-Guide.pdf)), also in Vietnamese: [Hướng dẫn cài đặt](https://mobiledoo.pages.dev/install/vi/).
+
+## Get the app
+
+![QR code of MobileDoo on the App Store](mobile_hr/static/description/app-store-qr.png)
+
+- **iPhone**: [MobileDoo on the App Store](https://apps.apple.com/app/id6825443302) (or scan the code with the iPhone camera).
+- **Android**: coming soon on Google Play (in testing).
+
+Open the app, scan the QR code of *Settings › Mobile* in Odoo (or type the server address) and sign in with your Odoo account.
+
 ## How it works
 
 | Piece | Technical detail |
@@ -54,8 +67,8 @@ To upgrade after pulling a newer version: `odoo -d <database> -u mobile_hr --sto
 | Record service | `employees` on `hr.employee.public` (`mobile.employee.service`, extends `mobile.record.service`) |
 | Capability | `employees.view`, granted to internal users who can read `hr.employee.public` |
 | Endpoint | `POST /mobile/api/v1/employees/profile` with `{"id"?}` returns `{employee, managers, reports, reports_total}`; without `id` it returns the caller |
-| Lists | `POST /mobile/api/v1/records/employees/list` with `{"scope": "all" | "department", "query"?, "offset"?, "limit"?}` |
-| Images | `GET /mobile/api/v1/image/hr.employee.public/<id>/image_128|256|512?v=<image_version>` |
+| Lists | `POST /mobile/api/v1/records/employees/list` with `{"scope": "all" \| "department", "query"?, "offset"?, "limit"?}` |
+| Images | `GET /mobile/api/v1/image/hr.employee.public/<id>/image_128\|256\|512?v=<image_version>` |
 
 `employee` carries `work_location`, `company`, `coach` and `is_me`. `managers` is ordered from the top of the hierarchy to the direct
 manager; `reports` are the direct reports only.
